@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 페이지</title>
+
+    <link rel="stylesheet" href="../css/new_join.css">
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+    </header>
+
+    <main>
+        <!-- 회원가입 창 -->
+        <div class="new-join-wrapper">
+
+            <div class="content">
+
+                <div>
+                    <h3><label for="id">아이디</label></h3>
+                    <span class="box id">
+                        <input type="text" id="id" class="str" maxlength="20">
+                    </span>
+                    <span class="error_next_box"></span>
+                </div>
+
+                <div>
+                    <h3><label for="pw">비밀번호</label></h3>
+                    <span class="box pw">
+                        <input type="text" id="pw" class="str" maxlength="20">
+                        <span id="alertTxt">사용불가</span>
+                    </span>
+                    <span class="error_next_box"></span>
+                </div>
+
+                <div>
+                    <h3><label for="pw_confirm">비밀번호 확인</label></h3>
+                    <span class="box pw_confirm">
+                        <input type="text" id="pw_confirm" class="str" maxlength="20">
+                    </span>
+                    <span class="error_next_box"></span>
+                </div>
+                
+                <div>
+                    <h3><label for="name">이름</label></h3>
+                    <span class="box name">
+                        <input type="text" id="name" class="str" maxlength="18">
+                    </span>
+                    <span class="error_next_box"></span>
+                </div>
+                    
+                <div>
+                    <h3><label for="birth_yy">생년월일</label></h3>
+
+                    <div id="birth_wrap">
+                    
+                        <!-- BIRTH_YY -->
+                        <div id="birth_yy">
+                            <span class="box">
+                                <input type="text" id="yy" class="int" maxlength="4" placeholder="년(4자)">
+                            </span>
+                        </div>
+
+                        <!-- BIRTH_MM -->
+                        <div id="birth_mm">
+                            <span class="box">
+                                <select id="mm">
+                                    <option>월</option>
+                                    <option value="01">1</option>
+                                    <option value="02">2</option>
+                                    <option value="03">3</option>
+                                    <option value="04">4</option>
+                                    <option value="05">5</option>
+                                    <option value="06">6</option>
+                                    <option value="07">7</option>
+                                    <option value="08">8</option>
+                                    <option value="09">9</option>                                    
+                                    <option value="10">10</option>
+                                    <option value="11">11</option>
+                                    <option value="12">12</option>
+                                </select>
+                            </span>
+                        </div>
+
+                        <!-- BIRTH_DD -->
+                        <div id="birth_dd">
+                            <span class="box">
+                                <input type="text" id="dd" class="int" maxlength="2" placeholder="일">
+                            </span>
+                        </div>
+                        
+                    </div>
+                    <span class="error_next_box"></span>
+                </div>
+
+                <div>
+                    <h3><label for="gender">성별</label></h3>
+                    <span class="box gender_code">
+                        <select id="gender" class="sel">
+                            <option>성별</option>
+                            <option value="M">남자</option>
+                            <option value="F">여자</option>
+                        </select>                            
+                    </span>
+                    <span class="error_next_box">필수 정보입니다.</span>
+                </div>
+
+                <div>
+                    <h3><label for="email">본인확인 이메일<span class="optional">(선택)</span></label></h3>
+                    <span class="box int_email">
+                        <input type="text" id="email" class="int" maxlength="100" placeholder="선택입력">
+                    </span>
+                    <span class="error_next_box">이메일 주소를 다시 확인해주세요.</span>    
+                </div>
+
+                <div>
+                    <h3><label for="phoneNo">휴대전화</label></h3>
+                    <span class="box int_mobile">
+                        <input type="tel" id="mobile" class="int" maxlength="16" placeholder="전화번호 입력">
+                    </span>
+                    <span class="error_next_box"></span>    
+                </div>
+
+                <div>
+                    <h3><label for="prefer">선호하는 장르</label></h3>
+                    <span class="box prefer_box">
+                        <select id="prefer">
+                            <option>(선호 장르)</option>
+                            <option value="클래식">클래식</option>
+                            <option value="뮤지컬">뮤지컬</option>
+                            <option value="연극">연극</option>
+                        </select>
+                    </span>
+                </div>
+
+                <!-- JOIN BTN-->
+                <div class="btn_area">
+                    <button type="button" id="btnJoin">
+                        <span>회원가입</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+
+    </main>
+    
+<script src="../js/new_join.js"></script>
+    
+</body>
+
+</html>

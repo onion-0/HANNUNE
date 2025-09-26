@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메인 페이지</title>
+
+    <link rel="stylesheet" href="../css/main.css">    
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+        
+        <div class="poster">
+            <!-- 왼쪽으로 넘어가는 버튼 넣기 -->
+            <button class="slide-button left" onclick="moveSlide(-1)">&#10094;</button>
+
+            <!-- 홍보 멘트 삽입 -->
+            <img class="poster-comment" src="../image/poster_comment.png" alt="포스터 설명">
+            
+            <!-- 포스터 삽입 -->
+            <span class="slide-container">
+                <img src="../image/poster-01.jpg" alt="포스터 1">
+                <img src="../image/poster-02.jpg" alt="포스터 2">
+                <img src="../image/poster-03.jpg" alt="포스터 3">
+            </span>
+
+            <!-- 오른쪽으로 넘어가는 버튼 넣기 -->
+            <button class="slide-button right" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+
+        <div class="bottom">
+            <span class="new">
+                <a href="new_performance.html"><div>새로운 공연</div></a>
+                
+                <div class="new-performance-poster">                  
+                    <div class="new-performance">
+                        <button class="slide-button-new left" onclick="moveNewSlide(-1)">&#10094;</button>
+                        <span class="slide-container-new"> <!-- 포스터 삽입 -->
+                            <img src="../image/poster-01.jpg" class="poster-img" alt="포스터 1">
+                            <!-- <img src="./poster-02.jpg" class="poster-img" alt="포스터 1">
+                            <img src="./poster-03.jpg" class="poster-img" alt="포스터 1"> -->
+                        </span>
+                        <button class="slide-button-new right" onclick="moveNewSlide(1)">&#10095;</button>
+                    </div>
+                </div>
+            </span>
+
+            <span class="calander">
+                <span style="font-size: 30px"><font color="#F0F0F0">공연 일정</font></span>
+
+                <!-- 캘린더 삽입 -->
+                <div class="calander-body">
+                    <div class="calander-wrapper">
+                        <div class="calander-header">
+                            <div class="nav-color-wrapper">
+                                <div class="nav">
+                                    <button class="prev">&#10094;</button>
+                                    <p class="current-date"></p> <!--JS로 삽입-->
+                                    <button class="none-prev">&#10095;</button>
+                                </div>
+                                <div class="color">
+                                    <ul>
+                                        <li>클래식</li>
+                                        <li>뮤지컬</li>
+                                        <li>연극</li>
+                                        <li>전시/행사</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="calander-days">
+                            <ul class="weeks">
+                                <li>일</li>
+                                <li>월</li>
+                                <li>화</li>
+                                <li>수</li>
+                                <li>목</li>
+                                <li>금</li>
+                                <li>토</li>
+                            </ul>
+
+                            <ul class="days"></ul>
+                        </div>
+                    </div>
+                </div>
+            </span>
+
+        </div>
+    </main>
+
+    <script>
+        // 메인 포스터 슬라이드 기능
+        let currentSlide = 0;
+
+        function moveSlide(direction) {
+            const slides = document.querySelector('.slide-container');
+            const totalSlides = slides.children.length;
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+
+        // 새로운 공연 슬라이드 기능
+        let currentNewSlide = 0;
+
+        function moveNewSlide(direction) {
+            const newSlides = document.querySelector('.slide-container-new');
+            const totalNewSlides = newSlides.children.length;
+            currentNewSlide = (currentNewSlide + direction + totalNewSlides) % totalNewSlides;
+            newSlides.style.transform = `translateX(-${currentNewSlide * 100}%)`;
+        }
+    </script>
+
+    <script src="../js/calander.js"></script>
+    
+</body>
+
+</html>

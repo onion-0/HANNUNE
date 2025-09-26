@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공연 상세 페이지</title>
+
+    <link rel="stylesheet" href="../css/performance_detail.css">
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../image/login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+
+        <div class="performance-detail">
+
+            <!-- 왼쪽: 포스터 이미지 -->
+            <div class="poster-image">
+                <img src="../image/poster-01.jpg" alt="포스터 이미지">
+            </div>
+
+            <!-- 오른쪽: 텍스트 정보 -->
+            <div class="performance-info">
+                <div class="performance-title">(공연 제목)</div>
+                
+                <hr>
+
+                <div class="info performance-location">
+                    <span>장소</span>
+                    <div class="performance-location">예술의 전당</div>
+                </div>
+
+                <div class="info performance-date">
+                    <span>기간</span>
+                    <div class="performance-date">2024년 10월 25일</div>
+                </div>
+                
+                <div class="info performance-time">
+                    <span>관람시간</span>
+                    <div class="performance-time">(와앙)~(화앙)</div>
+                </div>
+
+                <div class="info performance-age">
+                    <span>관람등급/연령</span>
+                    <div class="performance-age">111살</div>
+                </div>
+
+                <div class="info performance-price">
+                    <span>가격</span>
+                    <div class="performance-price">80,000원</div>
+                </div>
+
+                <div class="info performance-benefit">
+                    <span>혜택</span>
+                    <div class="performance-benefit">(있으면?)</div>
+                </div>
+
+                <div class="info performance-site">
+                    <span>예매 사이트</span>
+                    <div class="performance-site">(링크)</div>
+                </div>
+            </div>
+    
+        </div>
+        
+    
+</body>
+
+</html>

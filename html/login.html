@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 페이지</title>
+
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../image/login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+
+        <!-- 로그인 로고, 입력란, 버튼 -->
+        <div class="login-container">
+            <img id="login-logo" src="../image/login.svg" alt="로그인 이미지">
+
+            <div class="login-wrapper">
+                <p class="login-text">로그인</p>
+                <form class="login-form" method="POST" action="#서버의 url" >
+                    <div class="login-inputs">
+                        <input type="text" name="userName" placeholder="Id">
+                        <input type="password" name="userPassword" placeholder="Password">
+                    </div>
+                    <input class="login-button" type="submit" value="Login">
+                </form>
+                <p>ID/비밀번호가 기억나지 않나요? </p><a class="find-id-pw" href="#찾기 사이트"> ID/비밀번호 찾기</a>
+                <p>ID/비밀번호가 없나요? </p><a class="new-join" href="new_join.html"> 회원가입 하기</a>
+            </div>
+        </div>
+    </main>
+    
+    
+</body>
+
+</html>

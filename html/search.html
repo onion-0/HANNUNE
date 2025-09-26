@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검색 페이지</title>
+
+    <link rel="stylesheet" href="../css/search.css">
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../image/login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+
+        <div class="recent-word">
+            <h3>최근 검색어</h3>
+
+            <div class="recent-search-word">
+                <p>박수현</p>
+            </div>
+
+            <div class="recent-search-word">
+                <p>임주연</p>
+            </div>
+
+            <div class="recent-search-word">
+                <p>정성령</p>
+            </div>
+        </div>
+
+        <h3 class="search-result-text">(~~~)의 검색 결과</h3>
+
+        <div class="search">
+            <!-- 각 포스터는 카드 형태로 구성됨 -->
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 1">
+                <p class="poster-title">포스터 제목 1</p>
+            </div>
+
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 2">
+                <p class="poster-title">포스터 제목 2</p>
+            </div>
+
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 3">
+                <p class="poster-title">포스터 제목 3</p>
+            </div>
+
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 1">
+                <p class="poster-title">포스터 제목 1</p>
+            </div>
+
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 2">
+                <p class="poster-title">포스터 제목 2</p>
+            </div>
+
+            <div class="poster-card">
+                <img src="../image/poster-01.jpg" alt="포스터 3">
+                <p class="poster-title">포스터 제목 3</p>
+            </div>
+
+            <!-- 더 많은 포스터를 여기에 추가할 수 있음 -->
+            <!-- 필요한 걸 추가할 때 js나 Django 코드 쓰면 될 듯 -->
+        </div>
+        
+    
+</body>
+
+</html>

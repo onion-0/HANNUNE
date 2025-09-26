@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판 페이지</title>
+
+    <link rel="stylesheet" href="../css/notice_board.css">    
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../image/login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+        
+        <div class="board">
+            
+            <h2>게시판</h2>
+
+            <table class="table">
+
+                <thead>  <!-- <tr class="head"> -->
+                    <tr>
+                        <td class="num">번호</td>
+                        <td class="title">제목</td>
+                        <td class="writer">작성자</td>
+                        <td class="date">작성날짜</td>
+                    </tr>
+                </thead>
+
+                <tbody id="board-body">
+
+                </tbody>
+
+                <script>
+                    // 날짜 가져오기
+                    let date = new Date();
+                    let currYear = date.getFullYear(), currMonth = date.getMonth() + 1, currDay = date.getDate();
+            
+                    // 제목, 사용자 이름 가져오기
+                    let name_text = localStorage.getItem('user-name');
+                    let title = localStorage.getItem('title-text');
+            
+                    // HTML에 띄우기
+                    const boardBody = document.getElementById('board-body');
+                    boardBody.innerHTML += `
+                        <tr class='body'>
+                            <td>(1)</td> <!-- 순서(인덱스)는 적절히 관리 -->
+                            <td class='title'><a href="post.html?title=${encodeURIComponent(title)}&name=${encodeURIComponent(name_text)}&date=${currYear}-${currMonth}-${currDay}">${title}</a></td>
+                            <td><a href="post.html?title=${encodeURIComponent(title)}&name=${encodeURIComponent(name_text)}&date=${currYear}-${currMonth}-${currDay}">${name_text}</a></td>
+                            <td><a href="post.html?title=${encodeURIComponent(title)}&name=${encodeURIComponent(name_text)}&date=${currYear}-${currMonth}-${currDay}">${currYear}. ${currMonth}. ${currDay}</a></td>
+                        </tr>`;
+                </script>
+
+                <!-- <script src="./notice_board.js"></script> -->
+
+            </table>
+
+            <br>
+
+            <button class="write-btn" onclick="location.href='./write_board.html'">글쓰기</button>
+
+        </div>
+    
+</body>
+
+</html>

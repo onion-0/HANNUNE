@@ -1,0 +1,159 @@
+body {
+    background-color: black;
+    margin: 0 10%;
+}
+
+header {
+    margin: 0; /* 기본 마진 제거 */
+    padding: 20px;
+    display: flex;  /* 플렉스 컨테이너 사용 */
+    justify-content: space-between;
+    align-items: center; /* 수직 중앙 정렬 */
+    position: fixed; /* 상단 고정 */
+    top: 0; /* 상단 위치 */
+    width: 80%;
+    background-color: black; /* 헤더 배경색 추가 */
+    z-index: 1000; /* 헤더를 다른 요소보다 위에 표시 */
+}
+
+main {
+    padding-top: 120px; /* 헤더 높이만큼 공간 확보 */
+}
+
+/* 헤더 - 로고 이미지 */
+.logo img {
+    max-height: 100px; /* 로고의 최대 높이 설정 */
+    margin-right: 50px; /* 로고와 검색창 사이 여백 */
+}
+
+/* 헤더 - 검색창 디자인 */
+.search-box {
+    display: flex;  /* 플렉스 컨테이너 사용 */
+    align-items: center;  /* 수직 중앙 정렬 */
+    /* border: 3px solid #F0F0F0; */
+    background-color: #F0F0F0;
+    border-radius: 20px;
+    width: 60%;
+    height: 40px;
+    padding: 5px;
+    position: relative; /* 부모 요소를 기준으로 자식 요소 위치 조정 */
+}
+.search-text {
+    width: 90%;
+    border: none;
+    font-size: 15px;
+    background-color: transparent;
+}
+.search-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: transparent;
+    transform: translateY(-45%);  /* 수직 중앙 정렬 */
+    position: absolute; /* search-box 위치를 기준으로 상대적 고정 */
+    right: 5%; /* 우측 */
+    cursor: pointer;
+}
+
+/* 헤더 - 로그인 이미지 */
+.login img {
+    max-height: 60px; /* 로그인 이미지 크기 조정 */
+    margin-left: 20px; /* 검색창과의 간격 확보 */
+}
+
+/* 메인 - 메뉴바 디자인 */
+#mainNav {
+    display: flex;  /* 플렉스 컨테이너 사용 */
+    justify-content: center;
+    height: 100px;
+}
+#mainNav ul {
+    display: flex;
+    width: 100%; /* 전체 화면의 너비 */
+    justify-content: space-around; /* 메뉴 항목 간격 균등 분배 */
+}
+#mainNav ul li{
+    list-style: none; /* 목록을 표현하는 점 없앰 */
+    line-height: 60px; /* 글자를 가운데 정렬하기 위해 높이를 30px로 지정 */
+    text-align: center; /* 글자 가운데 정렬 */
+}
+#mainNav a {
+    margin: 0;
+    background-color: #F0F0F0;
+    width: 150px;
+    text-decoration: none; /* <a> 태그가 가지고 있는 기본 밑줄긋기 효과 제거 */
+    display: block; /* 글자 말고 영역을 클릭해도 링크 이동하도록 */
+    color: #000000;  /* 글자 색상 */
+    font-size: 20px;
+    border-radius: 20px;
+}
+#mainNav a:hover {
+    color: #00CC99;  /* 글자 색상 */
+    font-weight: bold;  /* 글자 굵게 */
+}
+
+/* 메인 - 클래식 이름 */
+h2 {
+    color:#00CC99;
+    margin: 30px;
+    font-size: 40px;
+}
+
+/* 메인 - 좌측에 체크버튼 */
+.classic {
+    display: flex;  /* 좌우로 배치 */
+    justify-content: space-between;
+    margin: 0 30px 30px 30px;
+}
+aside {
+    color:#F0F0F0;
+    margin-right: 40px;
+    width: 20%;
+}
+aside > div {
+    margin-bottom: 30px;
+}
+h3 {
+    font-size: 30px;
+}
+.all {
+    color: #F0F0F0;
+    margin-bottom: 30px;
+}
+.ages, .benefit {
+    color: #F0F0F0;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+div > label {
+    font-size: 25px;
+}
+input {
+    width: 17px;
+    height: 17px;
+    accent-color: #00CC99;
+}
+/* 메인 - 우측에 포스터 + 공연명 */
+.poster {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 30px;
+    justify-content: space-around;
+    width: 80%;
+    /* border: 3px solid white; */
+}
+.poster-card {
+    width: 30%;
+    text-align: center;
+    margin: 15px;
+}
+.poster-card img {
+    width: 80%;
+    height: auto;
+    border-radius: 10px;
+}
+.poster-title {
+    color: white;
+    font-size: 25px;
+    margin-top: 10px;
+}

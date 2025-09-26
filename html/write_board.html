@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판 새 글 작성 페이지</title>
+
+    <link rel="stylesheet" href="../css/write_board.css">    
+</head>
+
+<body>
+
+    <!-- 최상단: 로고, 검색창, 회원가입, 메뉴바 -->
+    <header>
+        <a class="logo" href="main.html"><img src="../image/logo.png" alt="로고 이미지"></a>
+        
+        <form class="search-box" action="" method="POST"> <!--나중에 POST인지 GET인지 정하기-->
+            <input class="search-text" type="text" placeholder="검색어를 입력하세요.">
+            <button class="search-btn" type="submit"><img src="../image/search_button.svg"></button>
+        </form>
+
+        <a class="login" href="login.html"><img src="../image/login.svg" alt="로그인 이미지" align="right"></a>
+    </header>
+
+    <main>
+        <!-- 메뉴바 -->
+        <nav id="mainNav">
+            <ul>
+                <li><a href="./category_classic.html">클래식</a></li>
+                <li><a href="./category_musical.html">뮤지컬</a></li>
+                <li><a href="./category_theater.html">연극</a></li>
+                <li><a href="./category_event.html">전시/행사</a></li>
+                <li><a href="./notice_board.html">게시판</a></li>
+            </ul>
+        </nav>
+
+        <form action="./notice_board.html" method="post">
+        
+            <div class="write-new">
+                
+                <h2>새 글</h2>
+
+                <div class="name">
+                    <h5>이름</h5>
+                    <input class="name-input" type="text" placeholder="사용자 이름을 입력하세요" name="name">
+                </div>
+
+                <div class="title">
+                    <h5>제목</h5>
+                    <input class="title-input" type="text" placeholder="제목을 입력하세요" name="title">
+                </div>
+
+                <div class="comment">
+                    <h5>새로운 글</h5>
+                    <textarea class="comment-input" placeholder="내용을 입력하세요" name="detail"></textarea>
+                </div>
+                
+                <!-- <input type="submit" value="등록" onclick="alert('작성한 글이 등록되었습니다!')"> -->
+                <input type="submit" value="등록" onclick="saveData()">
+            
+                <script>
+                    function saveData() {  // 입력한 텍스트를 LocalStorage에 저장
+                        let name = document.querySelector('.name-input').value;
+                        localStorage.setItem('user-name', name);
+
+                        let title = document.querySelector('.title-input').value;
+                        localStorage.setItem('title-text', title);
+
+                        let comment = document.querySelector('.comment-input').value;
+                        localStorage.setItem('comment-input', comment);
+
+                        alert("작성한 글이 등록되었습니다!");
+                    }
+                </script>
+
+            </div>
+        
+        </form>
+
+    </main>
+    
+</body>
+
+</html>
